@@ -52,5 +52,8 @@ $NewName = "CMP-$Suffix"
 
 Rename-Computer -NewName $NewName -Force
 
+##enable net 3.5
+Enable-WindowsOptionalFeature -Online -FeatureName "NetFx3" -All
+
 
 Restart-Computer -force
