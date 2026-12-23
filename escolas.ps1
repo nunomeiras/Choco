@@ -98,7 +98,7 @@ Register-ScheduledTask -TaskName "GPUpdate_And_Reboot" -Action $Action -Trigger 
 $Action = New-ScheduledTaskAction -Execute "cmd.exe" -Argument "/c gpupdate /force"
 
 # Set the one-time trigger
-$Trigger = New-ScheduledTaskTrigger -Daily -AtShudown
+$Trigger = New-ScheduledTaskTrigger -Daily -AtStartup
 
 # Run with highest privileges as SYSTEM (no user login required)
 $Principal = New-ScheduledTaskPrincipal -UserId "SYSTEM" -LogonType ServiceAccount -RunLevel Highest
